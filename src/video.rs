@@ -4,7 +4,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use anyhow::{anyhow, Context, Result};
-use openh264::encoder::{BitRate, Encoder, EncoderConfig, FrameRate, RateControlMode, UsageType};
+use openh264::encoder::{Encoder, EncoderConfig, RateControlMode, UsageType};
 use openh264::formats::YUVSource;
 use openh264::OpenH264API;
 use tokio::sync::mpsc;
@@ -207,8 +207,8 @@ fn build_encoder(fps: u32, bitrate_kbps: u32) -> Result<Encoder> {
     let config = EncoderConfig::new()
         .usage_type(UsageType::ScreenContentRealTime)
         .rate_control_mode(RateControlMode::Bitrate)
-        .bitrate(BitRate::from_bps(bitrate_kbps.saturating_mul(1000)))
-        .max_frame_rate(FrameRate::from_hz(fps.max(1) as f32));
+        .set_bitrate_bps(bitrate_kbps.saturating_mul(1000))
+        .max_frame_rate(fps.max(1) as f32);
     Encoder::with_api_config(api, config).context("Failed to initialize OpenH264 encoder")
 }
 

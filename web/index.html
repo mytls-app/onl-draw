@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>PC Pen Tablet</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <video id="screen" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+
+  <!-- Minimal floating HUD while drawing -->
+  <div id="hud" class="hud hidden">
+    <button id="hud-toggle" class="hud-chip" title="パネル折りたたみ">
+      <span id="status-dot" class="dot disconnected"></span>
+      <span id="hud-label">未接続</span>
+    </button>
+    <div id="hud-body" class="hud-body">
+      <span id="stats-text" class="stats-text">--</span>
+      <div class="seg-group" role="group" aria-label="入力モード">
+        <button id="mode-left" class="seg active" title="左ドラッグ（描画）">描画</button>
+        <button id="mode-hover" class="seg" title="クリックせずカーソル移動のみ">移動</button>
+        <button id="mode-right" class="seg" title="次のタップで右クリック">右クリック</button>
+      </div>
+      <button id="btn-cursor" class="hud-btn active" title="タッチ位置のリング表示">リング</button>
+      <button id="btn-fullscreen" class="hud-btn" title="フルスクリーン切替">全画面</button>
+      <button id="btn-reconnect" class="hud-btn" title="再接続">再接続</button>
+    </div>
+  </div>
+
+  <!-- Initial connect overlay -->
+  <div id="connect-overlay" class="overlay">
+    <div class="card">
+      <div class="brand">
+        <img src="/icon.svg" alt="" class="logo" />
+        <div>
+          <h1>PC Pen Tablet</h1>
+          <p class="subtitle">Local WebRTC 低遅延液タブ (Steps 1–3)</p>
+        </div>
+      </div>
+
+      <div id="server-info" class="info-box">PCサーバー情報を取得中...</div>
+      <div id="error-box" class="error-box hidden"></div>
+
+      <button id="btn-connect" class="primary-btn">接続して開始</button>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chk-fullscreen" checked />
+        <span>接続時に自動でフルスクリーンにする</span>
+      </label>
+
+      <p class="hint">
+        Chromeのメニューから「ホーム画面に追加」すると、アドレスバーなしのアプリとして起動できます。
+      </p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
